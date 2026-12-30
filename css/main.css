@@ -11,6 +11,10 @@
     --font-primary: "DM Sans", sans-serif;
     --font-display: "DM Serif Display", serif;
     --font-mono: "IBM Plex Mono", monospace;
+   /* layout */
+    --max-width: 1600px;
+    --page-padding: 4%;
+    --header-height: 4.5rem;
 }
 
 /*global reset*/
