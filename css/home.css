@@ -41,7 +41,7 @@
 }
 
 .social-links::before {
-    content:"";
+    content: "";
 
     width: 50px;
     height: 1px;
@@ -163,5 +163,34 @@
 
     #regenerate-btn:hover {
         transform: none;
+    }
+}
+
+/*mobile layout */
+
+@media (max-width: 900px) {
+    .home {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+
+        padding-top: 4rem;
+        row-gap: 3rem;
+    }
+
+    .home-content {
+        align-items: center;
+        text-align: center;
+    }
+
+    .home-actions {
+        justify-content: center;
+    }
+
+    .home-description {
+        max-width: 40ch;
+    }
+
+    #bonsai-canvas {
+        max-width: 450px;
     }
 }

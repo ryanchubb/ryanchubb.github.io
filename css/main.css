@@ -29,6 +29,7 @@
 /*global styling*/
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -156,3 +157,17 @@ p {
     }
 }
 
+/*main section layout */
+#work, #about, #contact {
+    max-width: var(--max-width);
+    min-height: calc(100svh - var(--header-height));
+
+    margin: 0 auto;
+    padding: 5rem var(--page-padding);
+}
+
+@media (max-width: 600px) {
+    :root {
+        --header-height: 6.5rem;
+    }
+}
