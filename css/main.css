@@ -47,16 +47,6 @@ a {
     }
 }
 
-/*end*/
-
-.logo span {
-    color: var(--color-accent);
-}
-
-.nav-links {
-    list-style: none;
-}
-
 /*typography*/
 
 h1,
@@ -76,13 +66,13 @@ h2 {
     font-size: clamp(2.5rem, 5vw, 5rem);
 }
 
-h3{
+h3 {
     font-size: 2rem;
 }
 
-p{
+p {
     font-size: 1.125rem;
-    line-height: 1.6;;
+    line-height: 1.6;
 }
 
 .text-display {
@@ -93,12 +83,5 @@ p{
 }
 
 .text-accent {
-    color: var(--color-accent)
-}
-
-.logo {
-    font-family: var(--font-display);
-    font-size: 3rem;
-    font-weight: 400;
-    letter-spacing: -0.05em;
+    color: var(--color-accent);
 }

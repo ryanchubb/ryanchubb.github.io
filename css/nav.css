@@ -1,0 +1,58 @@
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--color-background);
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height:1;
+}
+
+.logo span {
+    color: var(--color-accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    list-style: none;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0.75rem 4%;
+}
+
+.nav-links a,
+.resume-link {
+    font-family: var(--font-primary);
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.resume-link {
+    border-bottom: 2px solid var(--color-text);
+    padding-bottom: 0.15rem;
+}
+
+.nav-links a:hover {
+    color: var(--color-primary);
+}
+
+.resume-link:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
