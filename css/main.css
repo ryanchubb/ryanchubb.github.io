@@ -8,11 +8,15 @@
     --color-muted: #66645E;
     --color-border: #CBC5B9;
     --color-white: #FFFFFF;
+    --font-primary: "DM Sans", sans-serif;
+    --font-display: "DM Serif Display", serif;
+    --font-mono: "IBM Plex Mono", monospace;
 }
 
 /*global reset*/
 *,
-*::before, *::after {
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -26,7 +30,7 @@ html {
 body {
     background-color: var(--color-background);
     color: var(--color-text);
-    font-family: Arial, sans-serif;
+    font-family: var(--font-primary);
     line-height: 1.5;
     min-height: 100vh;
 }
@@ -43,6 +47,58 @@ a {
     }
 }
 
+/*end*/
+
 .logo span {
-    color:var(--color-accent);
+    color: var(--color-accent);
+}
+
+.nav-links {
+    list-style: none;
+}
+
+/*typography*/
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+h1 {
+    font-size: clamp(3rem, 7vw, 7rem);
+}
+
+h2 {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+}
+
+h3{
+    font-size: 2rem;
+}
+
+p{
+    font-size: 1.125rem;
+    line-height: 1.6;;
+}
+
+.text-display {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.text-accent {
+    color: var(--color-accent)
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: -0.05em;
 }
