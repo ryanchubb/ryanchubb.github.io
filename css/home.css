@@ -1,0 +1,38 @@
+.home {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+
+    max-width: var(--max-width);
+    min-height: calc(100svh - var(--header-height));
+
+    margin: 0 auto;
+    padding: 2rem var(--page-padding);
+
+    column-gap: 3rem;
+    row-gap: 2rem;
+}
+
+.home-bottom {
+    grid-column: 1 / -1;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.home-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+#bonsai-canvas {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 1 / 1;
+}

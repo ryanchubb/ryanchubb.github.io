@@ -15,6 +15,7 @@
 
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/home.css">
     <script src="js/main.js" defer></script>
 </head>
 
@@ -36,12 +37,52 @@
 
     <main>
 
-        <section id="home">
-            <h1>
-                <span class="text-display">Hi, I'm</span>
-                <br>
-                Ryan Chubb<span class="text-accent">.</span>
-            </h1>
+        <section id="home" class="home">
+            <div class="home-content">
+                <div class="availability">
+                    <span class="status-dot"></span>
+                    Available for internships
+                </div>
+
+                <h1>
+                    <span class="text-display">Hi, I'm</span>
+                    <br>
+                    Ryan Chubb<span class="text-accent">.</span>
+                </h1>
+                <p class="home-description">
+                    I study computer programming at St. Lawrence College in Cornwall and build games and tools using
+                    multiple programming lanuages
+                </p>
+                <div class="home-actions">
+                    <a href="#work" class="btn-primary">
+                        Explore my work ↓
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        Get in touch ↗
+                    </a>
+                </div>
+            </div>
+            <div class="home=-visual">
+                <canvas id="bonsai-canvas"></canvas>
+
+                <div vlass="visual-caption">
+                    <span>Fig. 01 / Digital bonsai</span>
+
+                    <button id="regenerate-btn" aria-label="Generate a new bonsai">
+                        ↻
+                    </button>
+                </div>
+            </div>
+
+            <div class="home-button">
+
+                <span>Ontario, Canada</span>
+                <div class="social-links">
+                    <a href="https://github.com/ryanchubb" target="_blank" rel="noopener noreferer">
+                        GitHub ↗
+                    </a>
+                </div>
+            </div>
 
         </section>
 
