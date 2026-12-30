@@ -194,3 +194,83 @@
         max-width: 450px;
     }
 }
+
+@media (max-width: 600px) {
+    .home {
+        padding-top: 3rem;
+        row-gap: 2rem;
+    }
+
+    .home-content {
+        gap: 1.5rem;
+    }
+
+    .home-content h1 {
+        font-size: clamp(2.75rem, 11vw, 4rem);
+    }
+
+    .home-description {
+        font-size: 1rem;
+    }
+
+    .availability {
+        font-size: 0.95rem;
+    }
+
+    .home-actions {
+        gap: 1.25rem;
+    }
+
+    .home-bottom {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .social-links::before {
+        display: none;
+    }
+
+    .visual-caption {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .home {
+        padding-top: 3rem;
+        row-gap: 2rem;
+    }
+
+    .home-content {
+        gap: 1.5rem;
+    }
+
+    .home-content h1 {
+        font-size: clamp(2.75rem, 11vw, 4rem);
+    }
+
+    .home-description {
+        font-size: 1rem;
+    }
+
+    .availability {
+        font-size: 0.95rem;
+    }
+
+    .home-actions {
+        gap: 1.25rem;
+    }
+
+    .home-bottom {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .social-links::before {
+        display: none;
+    }
+
+    .visual-caption {
+        font-size: 0.75rem;
+    }
+}

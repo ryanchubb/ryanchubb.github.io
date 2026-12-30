@@ -119,6 +119,11 @@ p {
     transform: translateY(-3px);
 }
 
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+
 .btn-secondary {
     display: inline-block;
 
