@@ -152,10 +152,6 @@
     color: var(--color-accent);
 }
 
-.btn-primary:active {
-    transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
     #regenerate-btn {
         transition: none;
