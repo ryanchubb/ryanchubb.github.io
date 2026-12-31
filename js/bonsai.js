@@ -322,6 +322,45 @@ function drawFoliagePoints(points) {
         );
     }
 }
+//foliage outline
+function drawFoliageOutline(points) {
+    ctx.save()
+
+    ctx.lineCap = "round";
+    ctx.globalAlpha = 0.8;
+
+    for (let i = 0; i < points.length; i++) {
+        const current = points[i];
+        const next = points[(i + 1) % points.length];
+
+        drawLine(
+            current.x, current.y,
+            next.x, next.y,
+            primaryColor, 1
+        );
+    }
+    ctx.restore();
+}
+//internal foliage geo
+function drawFoliageWireFrame(points) {
+    ctx.save();
+
+    ctx.lineCap = "round";
+    ctx.globalAlpha = 0.45;
+
+    for (let i = 0; i < points.length; i += 2) {
+        const current = points[i];
+        const next = points[(i + 2) % points.length];
+
+        drawLine(
+            current.x, current.y,
+            next.x, next.y,
+            primaryColor, 0.8
+        );
+    }
+
+    ctx.restore();
+}
 
 // draw bonsai
 function drawBonsai() {
@@ -380,6 +419,7 @@ function drawBonsai() {
         foliagePointCount
     );
     drawFoliagePoints(foliage);
+    drawFoliageWireFrame(foliage);
 }
 // listeners
 window.addEventListener("resize", resizeCanvas);
