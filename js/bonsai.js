@@ -20,10 +20,41 @@ const trunkSegments = 100;
 const trunkWireSegments = 24;
 //foliage settings
 const foliagePointCount = 24;
-const foliageRadiusX = 100;
-const foliageRadiusY = 45;
 const foliageVariation = 0.12;
 const foliageFrequency = 3;
+//foliage config
+const foliageClusters = [
+    {
+        x: 100,
+        y: 350,
+        radiusX: 82,
+        radiusY: 32
+    },
+    {
+        x: 480,
+        y: 300,
+        radiusX: 96,
+        radiusY: 38
+    },
+    {
+        x: 140,
+        y: 190,
+        radiusX: 100,
+        radiusY: 45
+    },
+    {
+        x: 490,
+        y: 120,
+        radiusX: 74,
+        radiusY: 30
+    },
+    {
+        x: 287,
+        y: 82,
+        radiusX: 112,
+        radiusY: 48
+    }
+];
 //resize based on pix
 function resizeCanvas() {
     const pixelRatio = window.devicePixelRatio || 1;
@@ -413,10 +444,10 @@ function drawFoliageCluster(x, y, radiusX, radiusY) {
 
     // inner layer
     const inner = generateEllipsePoints(
-        x + radiusX * 0.03,
-        y - radiusY * 0.12,
-        radiusX * 0.34,
-        radiusY * 0.30,
+        x + radiusX * 0.06,
+        y - radiusY * 0.16,
+        radiusX * 0.18,
+        radiusY * 0.14,
         foliagePointCount
     );
 
@@ -431,6 +462,18 @@ function drawFoliageCluster(x, y, radiusX, radiusY) {
     // connect layers
     connectFoliageLayers(outer, middle);
     connectFoliageLayers(middle, inner);
+}
+//draw all clusters
+function drawFoliage() {
+    for(const cluster of foliageClusters) {
+        drawFoliageCluster(
+            cluster.x,
+            cluster.y,
+            cluster.radiusX,
+            cluster.radiusY,
+
+        );
+    }
 }
 
 // draw bonsai
@@ -483,12 +526,7 @@ function drawBonsai() {
     drawNode(branch3.x, branch3.y, 5, accentColor);
     drawNode(branch4.x, branch4.y, 5, accentColor);
     // foliage
-    drawFoliageCluster(
-        140,
-        190,
-        foliageRadiusX,
-        foliageRadiusY
-    );
+    drawFoliage();
 }
 // listeners
 window.addEventListener("resize", resizeCanvas);
