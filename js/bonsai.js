@@ -1,14 +1,29 @@
 const ctx = bonsaiCanvas.getContext("2d");
 // canvas dim
-bonsaiCanvas.width = 600;
-bonsaiCanvas.height = 600;
-
-const centerX = bonsaiCanvas.width / 2;
-const centerY = bonsaiCanvas.height / 2;
+const canvasSize = 600;
+const centerX = canvasSize / 2;
+const centerY = canvasSize / 2;
 //css variables
 const styles = getComputedStyle(document.documentElement);
 const primaryColor = styles.getPropertyValue("--color-primary").trim();
 const accentColor = styles.getPropertyValue("--color-accent").trim();
+//resize based on pix
+function resizeCanvas() {
+    const pixelRatio = window.devicePixelRatio || 1;
+
+    const displaySize = bonsaiCanvas.getBoundingClientRect().width;
+
+    const resolution = Math.round(displaySize * pixelRatio);
+
+    bonsaiCanvas.width = resolution;
+    bonsaiCanvas.height = resolution;
+
+    const scale = resolution / canvasSize;
+
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+    drawBonsai();
+}
 //draw a line
 function drawLine(x1, y1, x2, y2, color, width) {
     ctx.beginPath();
@@ -35,10 +50,41 @@ function drawCircle(x, y, radius, color, width) {
 }
 //draw node
 function drawNode(x, y, radius, color) {
-     ctx.beginPath();
+    ctx.beginPath();
 
-     ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
 
-     ctx.fillStyle = color;
-     ctx.fill();
+    ctx.fillStyle = color;
+    ctx.fill();
 }
+//canvas clear
+function clearCanvas() {
+    ctx.clearRect(0, 0, canvasSize, canvasSize);
+}
+// draw bonsai
+function drawBonsai() {
+    clearCanvas();
+
+    // Trunk
+    drawLine(centerX, 520, centerX, 150, primaryColor, 3);
+
+    // Left branches
+    drawLine(centerX, 400, 150, 320, primaryColor, 2);
+    drawLine(centerX, 250, 180, 180, primaryColor, 2);
+
+    // Right branches
+    drawLine(centerX, 350, 450, 280, primaryColor, 2);
+    drawLine(centerX, 200, 420, 130, primaryColor, 2);
+
+    // Connection nodes
+    drawNode(centerX, 400, 5, accentColor);
+    drawNode(centerX, 350, 5, accentColor);
+    drawNode(centerX, 250, 5, accentColor);
+    drawNode(centerX, 200, 5, accentColor);
+}
+
+// listners
+window.addEventListener("resize", resizeCanvas);
+
+// Initial render
+resizeCanvas();
