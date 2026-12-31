@@ -61,22 +61,59 @@ function drawNode(x, y, radius, color) {
 function clearCanvas() {
     ctx.clearRect(0, 0, canvasSize, canvasSize);
 }
+//bezier curve
+function drawCurve(x1, y1, cx, cy, x2, y2, color, width) {
+    ctx.beginPath();
+
+    ctx.moveTo(x1, y1);
+
+    ctx.quadraticCurveTo(cx, cy, x2, y2);
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+
+    ctx.stroke();
+}
 // draw bonsai
 function drawBonsai() {
     clearCanvas();
 
-    // Trunk
+    // trunk
     drawLine(centerX, 520, centerX, 150, primaryColor, 3);
 
-    // Left branches
-    drawLine(centerX, 400, 150, 320, primaryColor, 2);
-    drawLine(centerX, 250, 180, 180, primaryColor, 2);
+    // lower-left branch
+    drawCurve(
+        centerX, 400,
+        200, 410,
+        150, 320,
+        primaryColor, 2
+    );
 
-    // Right branches
-    drawLine(centerX, 350, 450, 280, primaryColor, 2);
-    drawLine(centerX, 200, 420, 130, primaryColor, 2);
+    // upper-left branch
+    drawCurve(
+        centerX, 250,
+        220, 260,
+        180, 180,
+        primaryColor, 2
+    );
 
-    // Connection nodes
+    // lower-right branch
+    drawCurve(
+        centerX, 350,
+        390, 360,
+        450, 280,
+        primaryColor, 2
+    );
+
+    // upper-right branch
+    drawCurve(
+        centerX, 200,
+        370, 210,
+        420, 130,
+        primaryColor, 2
+    );
+
+    // connection nodes
     drawNode(centerX, 400, 5, accentColor);
     drawNode(centerX, 350, 5, accentColor);
     drawNode(centerX, 250, 5, accentColor);
@@ -86,5 +123,5 @@ function drawBonsai() {
 // listners
 window.addEventListener("resize", resizeCanvas);
 
-// Initial render
+// initial render
 resizeCanvas();
