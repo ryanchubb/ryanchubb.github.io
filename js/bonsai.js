@@ -14,6 +14,9 @@ const trunk = {
     control2: { x: 500, y: 250 },
     end: { x: 300, y: 100 }
 };
+const trunkBaseWidth = 20;
+const trunkTipWidth = 2;
+const trunkSegments = 100;
 
 //resize based on pix
 function resizeCanvas() {
@@ -125,19 +128,43 @@ function getTrunkPoint(t) {
 
     return { x, y };
 }
+
+// calculate trunk thickness
+function getTrunkWidth(t) {
+    return trunkBaseWidth +
+        (trunkTipWidth - trunkBaseWidth) * t;
+}
+
+// draw tapered trunk
+function drawTrunk() {
+    ctx.save();
+
+    ctx.lineCap = "round";
+
+    for (let i = 0; i < trunkSegments; i++) {
+        const t1 = i / trunkSegments;
+        const t2 = (i + 1) / trunkSegments;
+
+        const start = getTrunkPoint(t1);
+        const end = getTrunkPoint(t2);
+
+        const width = getTrunkWidth(t1);
+
+        drawLine(
+            start.x, start.y,
+            end.x, end.y,
+            primaryColor, width
+        );
+    }
+
+    ctx.restore();
+}
 // draw bonsai
 function drawBonsai() {
     clearCanvas();
 
     //trunk
-    drawCubicCurve(
-        trunk.start.x, trunk.start.y,
-        trunk.control1.x, trunk.control1.y,
-        trunk.control2.x, trunk.control2.y,
-        trunk.end.x, trunk.end.y,
-        primaryColor, 3
-    );
-
+    drawTrunk();
     //calculate branch attachment points
     const branch1 = getTrunkPoint(0.22);
     const branch2 = getTrunkPoint(0.40);
@@ -183,7 +210,7 @@ function drawBonsai() {
     drawNode(branch4.x, branch4.y, 5, accentColor);
 }
 
-// listners
+// listeners
 window.addEventListener("resize", resizeCanvas);
 
 // initial render
