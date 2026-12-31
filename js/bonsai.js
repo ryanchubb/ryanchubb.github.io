@@ -18,6 +18,12 @@ const trunkBaseWidth = 32;
 const trunkTipWidth = 3;
 const trunkSegments = 100;
 const trunkWireSegments = 24;
+//foliage settings
+const foliagePointCount = 24;
+const foliageRadiusX = 100;
+const foliageRadiusY = 45;
+const foliageVariation = 0.12;
+const foliageFrequency = 3;
 //resize based on pix
 function resizeCanvas() {
     const pixelRatio = window.devicePixelRatio || 1;
@@ -190,7 +196,7 @@ function drawTrunkOutline() {
         const start = getTrunkEdges(t1);
         const end = getTrunkEdges(t2);
         //left edge
-        drawLine (
+        drawLine(
             start.left.x, start.left.y,
             end.left.x, end.left.y,
             primaryColor, 1.5
@@ -204,7 +210,7 @@ function drawTrunkOutline() {
     }
     const base = getTrunkEdges(0);
 
-    drawLine (
+    drawLine(
         base.left.x, base.left.y,
         base.right.x, base.right.y,
         primaryColor, 1.5
@@ -226,7 +232,7 @@ function drawTrunkWireFrame() {
     ctx.lineCap = "round";
     ctx.globalAlpha = 0.65;
 
-    for (let i = 0; i < trunkWireSegments; i++){
+    for (let i = 0; i < trunkWireSegments; i++) {
         const t1 = i / trunkWireSegments;
         const t2 = (i + 1) / trunkWireSegments;
 
@@ -235,13 +241,13 @@ function drawTrunkWireFrame() {
 
         //alternating
         if (i % 2 == 0) {
-            drawLine (
+            drawLine(
                 start.left.x, start.left.y,
-                end.right.x, end.right.y, 
+                end.right.x, end.right.y,
                 primaryColor, 1
             );
         } else {
-            drawLine (
+            drawLine(
                 start.right.x, start.right.y,
                 end.left.x, end.left.y,
                 primaryColor, 1
@@ -274,6 +280,49 @@ function drawTrunk() {
 
     ctx.restore();
 }
+//calculate organic variation
+function getFoliageVariation(angle) {
+    const wave1 = Math.sin(angle * foliageFrequency);
+    const wave2 = Math.sin(angle * 5 + 1.2);
+    const wave3 = Math.cos(angle * 7 + 0.5);
+
+    return 1 + (
+        wave1 * 0.6 +
+        wave2 * 0.3 +
+        wave3 * 0.1
+    ) * foliageVariation;
+}
+//generate points around an ellipse
+function generateEllipsePoints(x, y, radiusX, radiusY, count) {
+    const points = [];
+
+    for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2;
+
+        const variation = getFoliageVariation(angle);
+
+        const pointX = x + Math.cos(angle) * radiusX * variation;
+        const pointY = y + Math.sin(angle) * radiusY * variation;
+
+        points.push({
+            x: pointX,
+            y: pointY
+        });
+    }
+    return points;
+}
+//display foliage points
+function drawFoliagePoints(points) {
+    for (const point of points) {
+        drawNode(
+            point.x,
+            point.y,
+            2,
+            primaryColor
+        );
+    }
+}
+
 // draw bonsai
 function drawBonsai() {
     clearCanvas();
@@ -286,7 +335,6 @@ function drawBonsai() {
     const branch2 = getTrunkPoint(0.40);
     const branch3 = getTrunkPoint(0.62);
     const branch4 = getTrunkPoint(0.80);
-
     //lower-left branch
     drawCurve(
         branch1.x, branch1.y,
@@ -324,8 +372,15 @@ function drawBonsai() {
     drawNode(branch2.x, branch2.y, 5, accentColor);
     drawNode(branch3.x, branch3.y, 5, accentColor);
     drawNode(branch4.x, branch4.y, 5, accentColor);
+    const foliage = generateEllipsePoints(
+        140,
+        190,
+        foliageRadiusX,
+        foliageRadiusY,
+        foliagePointCount
+    );
+    drawFoliagePoints(foliage);
 }
-
 // listeners
 window.addEventListener("resize", resizeCanvas);
 
