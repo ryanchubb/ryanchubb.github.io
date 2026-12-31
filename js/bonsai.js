@@ -7,6 +7,14 @@ const centerY = canvasSize / 2;
 const styles = getComputedStyle(document.documentElement);
 const primaryColor = styles.getPropertyValue("--color-primary").trim();
 const accentColor = styles.getPropertyValue("--color-accent").trim();
+//trunk geomatry
+const trunk = {
+    start: { x: 300, y: 520 },
+    control1: { x: 100, y: 400 },
+    control2: { x: 500, y: 250 },
+    end: { x: 300, y: 100 }
+};
+
 //resize based on pix
 function resizeCanvas() {
     const pixelRatio = window.devicePixelRatio || 1;
@@ -75,62 +83,104 @@ function drawCurve(x1, y1, cx, cy, x2, y2, color, width) {
     ctx.stroke();
 }
 
-function drawCubicCurve(x1, y1, cx1, cy1, cx2, cy2, x2, y2, color, width){
+function drawCubicCurve(x1, y1, cx1, cy1, cx2, cy2, x2, y2, color, width) {
     ctx.beginPath();
 
-    ctx.moveTo(x1,y1);
+    ctx.moveTo(x1, y1);
 
-    ctx.bezierCurveTo(cx1, cy1, cx2, cy2, x2,y2);
+    ctx.bezierCurveTo(cx1, cy1, cx2, cy2, x2, y2);
 
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
 
     ctx.stroke();
 }
+//calculate a position along a cubic bezier curve
+function cubicBezier(t, p0, p1, p2, p3) {
+    const u = 1 - t;
+    return (
+        u ** 3 * p0 +
+        3 * u ** 2 * t * p1 +
+        3 * u * t ** 2 * p2 +
+        t ** 3 * p3
+    )
+}
+//trunk coordinates receiver
+function getTrunkPoint(t) {
+    const x = cubicBezier(
+        t,
+        trunk.start.x,
+        trunk.control1.x,
+        trunk.control2.x,
+        trunk.end.x
+    );
+
+    const y = cubicBezier(
+        t,
+        trunk.start.y,
+        trunk.control1.y,
+        trunk.control2.y,
+        trunk.end.y
+    );
+
+    return { x, y };
+}
 // draw bonsai
 function drawBonsai() {
     clearCanvas();
 
-    // trunk
-    drawCubicCurve(300, 520, 100, 400, 500, 250, 300, 100, primaryColor, 3)
+    //trunk
+    drawCubicCurve(
+        trunk.start.x, trunk.start.y,
+        trunk.control1.x, trunk.control1.y,
+        trunk.control2.x, trunk.control2.y,
+        trunk.end.x, trunk.end.y,
+        primaryColor, 3
+    );
 
-    // lower-left branch
+    //calculate branch attachment points
+    const branch1 = getTrunkPoint(0.22);
+    const branch2 = getTrunkPoint(0.40);
+    const branch3 = getTrunkPoint(0.62);
+    const branch4 = getTrunkPoint(0.80);
+
+    //lower-left branch
     drawCurve(
-        centerX, 400,
-        200, 410,
-        150, 320,
+        branch1.x, branch1.y,
+        160, 440,
+        100, 350,
         primaryColor, 2
     );
 
-    // upper-left branch
+    //lower-right branch
     drawCurve(
-        centerX, 250,
-        220, 260,
-        180, 180,
+        branch2.x, branch2.y,
+        400, 380,
+        480, 300,
         primaryColor, 2
     );
 
-    // lower-right branch
+    //upper-left branch
     drawCurve(
-        centerX, 350,
-        390, 360,
-        450, 280,
+        branch3.x, branch3.y,
+        220, 280,
+        140, 190,
         primaryColor, 2
     );
 
-    // upper-right branch
+    //upper-right branch
     drawCurve(
-        centerX, 200,
-        370, 210,
-        420, 130,
+        branch4.x, branch4.y,
+        440, 190,
+        490, 120,
         primaryColor, 2
     );
 
-    // connection nodes
-    drawNode(centerX, 400, 5, accentColor);
-    drawNode(centerX, 350, 5, accentColor);
-    drawNode(centerX, 250, 5, accentColor);
-    drawNode(centerX, 200, 5, accentColor);
+    //nodes
+    drawNode(branch1.x, branch1.y, 5, accentColor);
+    drawNode(branch2.x, branch2.y, 5, accentColor);
+    drawNode(branch3.x, branch3.y, 5, accentColor);
+    drawNode(branch4.x, branch4.y, 5, accentColor);
 }
 
 // listners
