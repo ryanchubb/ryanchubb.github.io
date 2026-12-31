@@ -14,10 +14,10 @@ const trunk = {
     control2: { x: 500, y: 250 },
     end: { x: 300, y: 100 }
 };
-const trunkBaseWidth = 20;
-const trunkTipWidth = 2;
+const trunkBaseWidth = 32;
+const trunkTipWidth = 3;
 const trunkSegments = 100;
-
+const trunkWireSegments = 24;
 //resize based on pix
 function resizeCanvas() {
     const pixelRatio = window.devicePixelRatio || 1;
@@ -134,7 +134,122 @@ function getTrunkWidth(t) {
     return trunkBaseWidth +
         (trunkTipWidth - trunkBaseWidth) * t;
 }
+//calculate direction of trunk
+function getTrunkDirection(t) {
+    const step = 0.001;
 
+    const before = getTrunkPoint(Math.max(0, t - step));
+    const after = getTrunkPoint(Math.min(1, t + step));
+
+    const dx = after.x - before.x;
+    const dy = after.y - before.y;
+
+    const length = Math.hypot(dx, dy);
+
+    return {
+        x: dx / length,
+        y: dy / length
+    };
+}
+// calculate perp direction
+function getTrunkNormal(t) {
+    const direction = getTrunkDirection(t);
+
+    return {
+        x: -direction.y,
+        y: direction.x
+    };
+}
+//calculate trunk edge positions
+function getTrunkEdges(t) {
+    const point = getTrunkPoint(t);
+    const normal = getTrunkNormal(t);
+    const halfWidth = getTrunkWidth(t) / 2;
+
+    return {
+        left: {
+            x: point.x - normal.x * halfWidth,
+            y: point.y - normal.y * halfWidth
+        },
+        right: {
+            x: point.x + normal.x * halfWidth,
+            y: point.y + normal.y * halfWidth
+        }
+    };
+}
+//draw trunk outline
+function drawTrunkOutline() {
+    ctx.save();
+
+    ctx.lineCap = "round";
+
+    for (let i = 0; i < trunkSegments; i++) {
+        const t1 = i / trunkSegments;
+        const t2 = (i + 1) / trunkSegments;
+
+        const start = getTrunkEdges(t1);
+        const end = getTrunkEdges(t2);
+        //left edge
+        drawLine (
+            start.left.x, start.left.y,
+            end.left.x, end.left.y,
+            primaryColor, 1.5
+        );
+        //right edge
+        drawLine(
+            start.right.x, start.right.y,
+            end.right.x, end.right.y,
+            primaryColor, 1.5
+        );
+    }
+    const base = getTrunkEdges(0);
+
+    drawLine (
+        base.left.x, base.left.y,
+        base.right.x, base.right.y,
+        primaryColor, 1.5
+    );
+    //close trunk tip
+    const tip = getTrunkEdges(1);
+
+    drawLine(
+        tip.left.x, tip.left.y,
+        tip.right.x, tip.right.y,
+        primaryColor, 1.5
+    );
+    ctx.restore();
+}
+//wireframe
+function drawTrunkWireFrame() {
+    ctx.save();
+
+    ctx.lineCap = "round";
+    ctx.globalAlpha = 0.65;
+
+    for (let i = 0; i < trunkWireSegments; i++){
+        const t1 = i / trunkWireSegments;
+        const t2 = (i + 1) / trunkWireSegments;
+
+        const start = getTrunkEdges(t1);
+        const end = getTrunkEdges(t2);
+
+        //alternating
+        if (i % 2 == 0) {
+            drawLine (
+                start.left.x, start.left.y,
+                end.right.x, end.right.y, 
+                primaryColor, 1
+            );
+        } else {
+            drawLine (
+                start.right.x, start.right.y,
+                end.left.x, end.left.y,
+                primaryColor, 1
+            );
+        }
+    }
+    ctx.restore();
+}
 // draw tapered trunk
 function drawTrunk() {
     ctx.save();
@@ -164,7 +279,8 @@ function drawBonsai() {
     clearCanvas();
 
     //trunk
-    drawTrunk();
+    drawTrunkOutline();
+    drawTrunkWireFrame();
     //calculate branch attachment points
     const branch1 = getTrunkPoint(0.22);
     const branch2 = getTrunkPoint(0.40);
