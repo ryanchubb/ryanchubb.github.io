@@ -361,6 +361,77 @@ function drawFoliageWireFrame(points) {
 
     ctx.restore();
 }
+// connect two foliage layers
+function connectFoliageLayers(outer, inner) {
+    ctx.save();
+
+    ctx.lineCap = "round";
+    ctx.globalAlpha = 0.4;
+
+    for (let i = 0; i < outer.length; i++) {
+        const current = outer[i];
+        const target = inner[i];
+        const next = inner[(i + 1) % inner.length];
+
+        // straight connection
+        drawLine(
+            current.x, current.y,
+            target.x, target.y,
+            primaryColor, 0.7
+        );
+
+        // diagonal connection
+        drawLine(
+            current.x, current.y,
+            next.x, next.y,
+            primaryColor, 0.7
+        );
+    }
+
+    ctx.restore();
+}
+// draw complete foliage cluster
+function drawFoliageCluster(x, y, radiusX, radiusY) {
+
+    // outer layer
+    const outer = generateEllipsePoints(
+        x,
+        y,
+        radiusX,
+        radiusY,
+        foliagePointCount
+    );
+
+    // middle layer
+    const middle = generateEllipsePoints(
+        x - radiusX * 0.04,
+        y - radiusY * 0.08,
+        radiusX * 0.68,
+        radiusY * 0.65,
+        foliagePointCount
+    );
+
+    // inner layer
+    const inner = generateEllipsePoints(
+        x + radiusX * 0.03,
+        y - radiusY * 0.12,
+        radiusX * 0.34,
+        radiusY * 0.30,
+        foliagePointCount
+    );
+
+    // draw outlines
+    drawFoliageOutline(outer);
+    drawFoliageOutline(middle);
+    drawFoliageOutline(inner);
+
+    // draw internal geometry
+   drawFoliageWireFrame(outer);
+
+    // connect layers
+    connectFoliageLayers(outer, middle);
+    connectFoliageLayers(middle, inner);
+}
 
 // draw bonsai
 function drawBonsai() {
@@ -411,15 +482,13 @@ function drawBonsai() {
     drawNode(branch2.x, branch2.y, 5, accentColor);
     drawNode(branch3.x, branch3.y, 5, accentColor);
     drawNode(branch4.x, branch4.y, 5, accentColor);
-    const foliage = generateEllipsePoints(
+    // foliage
+    drawFoliageCluster(
         140,
         190,
         foliageRadiusX,
-        foliageRadiusY,
-        foliagePointCount
+        foliageRadiusY
     );
-    drawFoliagePoints(foliage);
-    drawFoliageWireFrame(foliage);
 }
 // listeners
 window.addEventListener("resize", resizeCanvas);
