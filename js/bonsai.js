@@ -74,12 +74,25 @@ function drawCurve(x1, y1, cx, cy, x2, y2, color, width) {
 
     ctx.stroke();
 }
+
+function drawCubicCurve(x1, y1, cx1, cy1, cx2, cy2, x2, y2, color, width){
+    ctx.beginPath();
+
+    ctx.moveTo(x1,y1);
+
+    ctx.bezierCurveTo(cx1, cy1, cx2, cy2, x2,y2);
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+
+    ctx.stroke();
+}
 // draw bonsai
 function drawBonsai() {
     clearCanvas();
 
     // trunk
-    drawLine(centerX, 520, centerX, 150, primaryColor, 3);
+    drawCubicCurve(300, 520, 100, 400, 500, 250, 300, 100, primaryColor, 3)
 
     // lower-left branch
     drawCurve(
